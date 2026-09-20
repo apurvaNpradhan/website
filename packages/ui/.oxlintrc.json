@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../.oxlintrc.json"],
+  "plugins": ["react-perf"],
+  "settings": {
+    "react": {
+      "version": "19.2"
+    }
+  }
+}

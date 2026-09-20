@@ -1,18 +1,148 @@
-import { Button } from "@workspace/ui/components/button"
+import {
+  Bookmark03Icon,
+  DroneIcon,
+  GithubIcon,
+  InstagramIcon,
+  Linkedin01Icon,
+  NewTwitterIcon,
+} from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
+import Image from "next/image"
+import Link from "next/link"
+
+import { SocialLink } from "@/components/social-link"
+import { ThemeToggle } from "@/components/theme-toggle"
+
+const socialLinks = [
+  {
+    id: "x",
+    href: "https://x.com/apurvanpradhan",
+    label: "X",
+    icon: NewTwitterIcon,
+  },
+  {
+    id: "instagram",
+    href: "https://www.instagram.com/apurvanpradhan/",
+    label: "Instagram",
+    icon: InstagramIcon,
+  },
+  {
+    id: "linkedin",
+    href: "https://www.linkedin.com/in/apurva-narayan-pradhan-531946415",
+    label: "LinkedIn",
+    icon: Linkedin01Icon,
+  },
+  {
+    id: "substack",
+    href: "https://substack.com/@apurvanpradhan",
+    label: "Substack",
+    icon: Bookmark03Icon,
+  },
+  {
+    id: "github",
+    href: "https://github.com/apurvaNpradhan",
+    label: "GitHub",
+    icon: GithubIcon,
+  },
+]
+
+const footerLinks = socialLinks
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <div className="relative flex min-h-svh flex-col bg-background text-foreground">
+      <ThemeToggle />
+
+      <div className="relative mx-auto mt-6 flex w-full max-w-2xl flex-1 flex-col px-4 sm:mt-10 sm:px-6 xl:px-0">
+        <header className="pt-3">
+          <Link
+            className="inline-flex rounded-[28%] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            href="/"
+            aria-label="Apurva Narayan Pradhan home"
+          >
+            <Image
+              src="/profile.jpg"
+              alt="Apurva Narayan Pradhan"
+              width={80}
+              height={80}
+              priority
+              className="size-16 rounded-[28%] object-cover sm:size-20"
+            />
+          </Link>
+
+          <div className="mt-7 sm:mt-9">
+            <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-[36px]">
+              Apurva Narayan Pradhan
+            </h1>
+            <nav
+              aria-label="Social links"
+              className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5"
+            >
+              {socialLinks.map((link) => (
+                <SocialLink
+                  key={link.id}
+                  href={link.href}
+                  label={link.label}
+                  icon={
+                    <HugeiconsIcon
+                      icon={link.icon}
+                      size={18}
+                      strokeWidth={1.8}
+                    />
+                  }
+                />
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        <main className="flex-1 pt-12 sm:pt-16" aria-label="Main content">
+          <Link
+            href="/projects/somehow"
+            data-cuelume-toggle="tick"
+            className="block rounded-sm border border-transparent px-4 py-4 transition-colors hover:border-border/70 hover:bg-muted/40 focus-visible:border-border/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <h2 className="flex items-center gap-2 text-base font-medium">
+              <HugeiconsIcon
+                icon={DroneIcon}
+                size={18}
+                color="#f38ba8"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <span>Somehow</span>
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Your life, more or less under control.
+            </p>
+          </Link>
+        </main>
+
+        <footer className="flex justify-center pt-10 pb-5">
+          <nav
+            aria-label="More social links"
+            className="flex items-center gap-6 sm:gap-9"
+          >
+            {footerLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                data-cuelume-toggle="tick"
+                className="text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                <HugeiconsIcon
+                  icon={link.icon}
+                  size={24}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </nav>
+        </footer>
       </div>
     </div>
   )

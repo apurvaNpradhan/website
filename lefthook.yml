@@ -1,0 +1,14 @@
+# Lefthook configuration — https://lefthook.dev/configuration/
+# Hooks run on staged files only, then re-stage whatever was fixed.
+
+pre-commit:
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,mjs,cjs,mts,cts,ts,tsx}"
+      run: bunx oxlint --fix {staged_files}
+      stage_fixed: true
+
+    - name: oxfmt
+      glob: "*.{js,jsx,mjs,cjs,mts,cts,ts,tsx,json,jsonc,css,md,mdx,html,yaml,yml}"
+      run: bunx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
