@@ -1,17 +1,20 @@
 import {
+  ArrowUpRight01Icon,
   Bookmark03Icon,
-  DroneIcon,
   GithubIcon,
   InstagramIcon,
   Linkedin01Icon,
+  Mail01Icon,
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import Image from "next/image"
 import Link from "next/link"
 
+import { DitherVeil } from "@/components/dither-veil"
+import { SigilMark } from "@/components/sigil-mark"
 import { SocialLink } from "@/components/social-link"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { projects } from "@/lib/projects"
 
 const socialLinks = [
   {
@@ -44,29 +47,33 @@ const socialLinks = [
     label: "GitHub",
     icon: GithubIcon,
   },
+  {
+    id: "email",
+    href: "mailto:apurvanarayanpradhan@gmail.com",
+    label: "Email",
+    icon: Mail01Icon,
+  },
 ]
-
-const footerLinks = socialLinks
 
 export default function Page() {
   return (
     <div className="relative flex min-h-svh flex-col bg-background text-foreground">
       <ThemeToggle />
 
-      <div className="relative mx-auto mt-6 flex w-full max-w-2xl flex-1 flex-col px-4 sm:mt-10 sm:px-6 xl:px-0">
+      <div className="relative mx-auto mt-6 flex w-full max-w-3xl flex-1 flex-col px-4 sm:mt-10 sm:px-6 xl:px-0">
         <header className="pt-3">
           <Link
             className="inline-flex rounded-[28%] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             href="/"
             aria-label="Apurva Narayan Pradhan home"
           >
-            <Image
-              src="/profile.jpg"
+            <DitherVeil
+              ditherSrc="/profile-dither.png"
+              cleanSrc="/profile-clean.jpg"
               alt="Apurva Narayan Pradhan"
-              width={80}
-              height={80}
-              priority
-              className="size-16 rounded-[28%] object-cover sm:size-20"
+              size={80}
+              radius={56}
+              className="size-16 sm:size-20"
             />
           </Link>
 
@@ -74,6 +81,10 @@ export default function Page() {
             <h1 className="text-3xl leading-tight font-semibold tracking-tight sm:text-[36px]">
               Apurva Narayan Pradhan
             </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              I build small, quiet software. Currently making Sigil, a strength
+              log for lifters.
+            </p>
             <nav
               aria-label="Social links"
               className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5"
@@ -97,52 +108,51 @@ export default function Page() {
         </header>
 
         <main className="flex-1 pt-12 sm:pt-16" aria-label="Main content">
-          <Link
-            href="/projects/somehow"
-            data-cuelume-toggle="tick"
-            className="block rounded-sm border border-transparent px-4 py-4 transition-colors hover:border-border/70 hover:bg-muted/40 focus-visible:border-border/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <h2 className="flex items-center gap-2 text-base font-medium">
-              <HugeiconsIcon
-                icon={DroneIcon}
-                size={18}
-                color="#f38ba8"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-              <span>Somehow</span>
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Your life, more or less under control.
-            </p>
-          </Link>
-        </main>
-
-        <footer className="flex justify-center pt-10 pb-5">
-          <nav
-            aria-label="More social links"
-            className="flex items-center gap-6 sm:gap-9"
-          >
-            {footerLinks.map((link) => (
+          <h2 className="mb-2 font-mono text-xs text-muted-foreground">
+            Projects
+          </h2>
+          {projects.map((project) => (
+            <div
+              key={project.slug}
+              className="relative -mx-4 rounded-sm border border-transparent transition-colors focus-within:border-border/70 hover:border-border/70 hover:bg-muted/40"
+            >
+              <Link
+                href={`/projects/${project.slug}`}
+                data-cuelume-toggle="tick"
+                className="block rounded-sm px-4 py-4 pr-12 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                <h3 className="flex items-center gap-2 text-base font-medium">
+                  <SigilMark size={18} />
+                  <span>{project.name}</span>
+                  <time
+                    dateTime={project.addedOn}
+                    className="font-mono text-xs font-normal text-muted-foreground"
+                  >
+                    {project.addedOn}
+                  </time>
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {project.tagline}
+                </p>
+              </Link>
               <a
-                key={link.label}
-                href={link.href}
+                href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={link.label}
+                aria-label={`Visit ${project.name} website`}
                 data-cuelume-toggle="tick"
-                className="text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="absolute top-3 right-3 z-10 inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <HugeiconsIcon
-                  icon={link.icon}
-                  size={24}
+                  icon={ArrowUpRight01Icon}
+                  size={18}
                   strokeWidth={1.8}
                   aria-hidden="true"
                 />
               </a>
-            ))}
-          </nav>
-        </footer>
+            </div>
+          ))}
+        </main>
       </div>
     </div>
   )

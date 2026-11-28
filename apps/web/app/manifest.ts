@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Apurva Narayan Pradhan",
     short_name: "Apurva Pradhan",
-    description: "The personal site of Apurva Narayan Pradhan.",
+    description:
+      "I build small, quiet software. Currently making Sigil, a strength log for lifters.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

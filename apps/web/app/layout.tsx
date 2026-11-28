@@ -14,13 +14,30 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
+const bio =
+  "I build small, quiet software. Currently making Sigil, a strength log for lifters."
+
+// TODO: the production domain is not recorded anywhere in the repo. Set
+// NEXT_PUBLIC_SITE_URL (e.g. https://example.com) so OG image URLs are absolute.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Apurva Narayan Pradhan",
-  description: "The personal site of Apurva Narayan Pradhan.",
+  description: bio,
   openGraph: {
     title: "Apurva Narayan Pradhan",
-    description: "The personal site of Apurva Narayan Pradhan.",
-    images: ["/profile.jpg"],
+    description: bio,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Apurva Narayan Pradhan",
+    description: bio,
   },
   icons: {
     icon: [
